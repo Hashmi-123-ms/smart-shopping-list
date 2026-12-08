@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Shopping List</title>
+  <meta name="description" content="Plan and manage your shopping list — never forget an item again." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        </span>
+        <div>
+          <h1>Smart Shopping List</h1>
+          <p class="tagline">Plan it once. Forget nothing.</p>
+        </div>
+      </div>
+      <button id="clearPurchased" class="btn-ghost" type="button">Clear purchased</button>
+    </header>
+
+    <!-- Summary cards -->
+    <section class="summary" aria-label="Shopping summary">
+      <div class="stat">
+        <span class="stat-label">Total cost</span>
+        <span class="stat-value" id="totalCost">₹0.00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Spent</span>
+        <span class="stat-value accent" id="spentCost">₹0.00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value warm" id="remainingCost">₹0.00</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-text"><span id="progressLabel">0 of 0 items bought</span><span id="progressPct">0%</span></div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+    </section>
+
+    <!-- Add / edit form -->
+    <form id="itemForm" class="card form" autocomplete="off">
+      <h2 id="formTitle">Add an item</h2>
+      <div class="fields">
+        <label class="field field-name">
+          <span>Item name</span>
+          <input type="text" id="name" placeholder="e.g. Basmati rice" maxlength="60" required />
+        </label>
+        <label class="field">
+          <span>Quantity</span>
+          <div class="stepper">
+            <button type="button" class="step" data-step="-1" aria-label="Decrease quantity">−</button>
+            <input type="number" id="quantity" min="1" value="1" required />
+            <button type="button" class="step" data-step="1" aria-label="Increase quantity">+</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Price per unit (₹)</span>
+          <input type="number" id="price" min="0" step="0.01" placeholder="0.00" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="category">
+            <option>Groceries</option>
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Dairy</option>
+            <option>Household</option>
+            <option>Personal care</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancelEdit" class="btn-ghost hidden">Cancel</button>
+        <button type="submit" id="submitBtn" class="btn-primary">Add item</button>
+      </div>
+    </form>
+
+    <!-- List -->
+    <section class="card list-card">
+      <div class="list-head">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="all" role="tab">All <span class="count" id="countAll">0</span></button>
+          <button class="tab" data-filter="pending" role="tab">Pending <span class="count" id="countPending">0</span></button>
+          <button class="tab" data-filter="purchased" role="tab">Purchased <span class="count" id="countPurchased">0</span></button>
+        </div>
+        <input type="search" id="search" class="search" placeholder="Search items…" />
+      </div>
+
+      <ul id="list" class="list"></ul>
+
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <p id="emptyText">Your list is empty. Add your first item above.</p>
+      </div>
+    </section>
+
+    <footer class="footer">Smart Shopping List · Your list is saved in this browser</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
